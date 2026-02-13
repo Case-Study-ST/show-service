@@ -1,0 +1,36 @@
+spring:
+  application:
+  name: show
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/show_db
+    username: root
+    password: Password
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+theatre:
+  service:
+    url: http://localhost:8081/api/theatres
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      theatreService:
+        registerHealthIndicator: true
+        slidingWindowSize: 10
+        minimumNumberOfCalls: 5
+        failureRateThreshold: 50
+        waitDurationInOpenState: 10s
+        permittedNumberOfCallsInHalfOpenState: 3
